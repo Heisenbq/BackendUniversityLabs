@@ -1,5 +1,6 @@
 // создается билдер веб приложения
 using Dapper;
+using E_Commerce.BLL.Services;
 using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,13 +8,15 @@ var builder = WebApplication.CreateBuilder(args);
 DefaultTypeMap.MatchNamesWithUnderscores = true;
 builder.Services.AddScoped<UnitOfWork>();
 
-/// подключение к БД
+/// подключение к Ресурсам
 builder.Services.Configure<DbSettings>(builder.Configuration.GetSection(nameof(DbSettings)));
+builder.Services.Configure<RabbitMqSettings>(builder.Configuration.GetSection(nameof(RabbitMqSettings)));
 
 /// регистрируем DI контейнер
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderItemRepository, OrderItemRepository>();
 builder.Services.AddScoped<OrderService>();
+builder.Services.AddSingleton<RabbitMqService>();
 
 // Валидации на хуки
 builder.Services.AddValidatorsFromAssemblyContaining(typeof(Program));
