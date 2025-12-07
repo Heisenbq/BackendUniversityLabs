@@ -1,0 +1,67 @@
+## Build
+bin/
+obj/
+out/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.db
+*.log
+
+## User-specific files
+*.user
+*.userosscache
+*.suo
+*.vs/
+.vscode/
+.idea/
+*.swp
+*.sln.docstates
+
+## ASP.NET Core
+wwwroot/lib/
+wwwroot/dist/
+
+## Rider
+.idea/.idea/
+*.iml
+
+## Visual Studio
+*.vspscc
+*.vssscc
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.tmp
+*.tmp_proj
+*.log
+*.vsmdi
+*.psess
+*.vsp
+*.vsix
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+artifacts/
+.nuget/
+
+## Publish outputs
+publish/
+dist/
+bundle/
+
+## Secrets
+**/secrets.json
+**/appsettings.*.local.json
+
+## EF Core
+Migrations/_efcache/
+*Designer.cs
+
+## Other
+*.DS_Store

@@ -1,0 +1,42 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E-Commerce", "E-Commerce\E-Commerce.csproj", "{A0CD904D-777E-4565-BC7D-D1DF1490FDD6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Models", "Models\Models.csproj", "{63D5DD87-5BFB-482F-9AB4-3D163D95F556}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Migrations", "Migrations\Migrations.csproj", "{ED930A68-9ED4-4BFB-8968-F371D777A168}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Элементы решения", "Элементы решения", "{754FC069-D67B-A9D7-50A1-8D1CA196D8F1}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A0CD904D-777E-4565-BC7D-D1DF1490FDD6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0CD904D-777E-4565-BC7D-D1DF1490FDD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0CD904D-777E-4565-BC7D-D1DF1490FDD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0CD904D-777E-4565-BC7D-D1DF1490FDD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63D5DD87-5BFB-482F-9AB4-3D163D95F556}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63D5DD87-5BFB-482F-9AB4-3D163D95F556}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63D5DD87-5BFB-482F-9AB4-3D163D95F556}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63D5DD87-5BFB-482F-9AB4-3D163D95F556}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED930A68-9ED4-4BFB-8968-F371D777A168}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED930A68-9ED4-4BFB-8968-F371D777A168}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED930A68-9ED4-4BFB-8968-F371D777A168}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED930A68-9ED4-4BFB-8968-F371D777A168}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D0771091-2DC7-4615-995B-A586A60688D7}
+	EndGlobalSection
+EndGlobal
