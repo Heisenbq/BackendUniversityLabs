@@ -1,26 +1,38 @@
 // создается билдер веб приложения
 using Dapper;
+using E_Commerce.BLL.Services;
 using FluentValidation;
+using System.Text.Json;
+using WebApi.DAL.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
 DefaultTypeMap.MatchNamesWithUnderscores = true;
 builder.Services.AddScoped<UnitOfWork>();
 
-/// подключение к БД
+/// подключение к Ресурсам
 builder.Services.Configure<DbSettings>(builder.Configuration.GetSection(nameof(DbSettings)));
+builder.Services.Configure<RabbitMqSettings>(builder.Configuration.GetSection(nameof(RabbitMqSettings)));
 
 /// регистрируем DI контейнер
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderItemRepository, OrderItemRepository>();
 builder.Services.AddScoped<OrderService>();
 
+builder.Services.AddScoped<IAuditLogOrderRepository, AuditLogOrderRepository>();
+builder.Services.AddScoped<AuditLogOrderService>();
+
+builder.Services.AddSingleton<RabbitMqService>();
+
 // Валидации на хуки
 builder.Services.AddValidatorsFromAssemblyContaining(typeof(Program));
 builder.Services.AddScoped<ValidatorFactory>();
 
 // зависимость, которая автоматически подхватывает все контроллеры в проекте
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower;
+});
 
 // добавляем swagger
 builder.Services.AddSwaggerGen();

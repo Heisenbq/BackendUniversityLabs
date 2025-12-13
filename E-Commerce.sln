@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35806.99 d17.13
+VisualStudioVersion = 17.13.35806.99
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E-Commerce", "E-Commerce\E-Commerce.csproj", "{A0CD904D-777E-4565-BC7D-D1DF1490FDD6}"
 EndProject
@@ -12,7 +12,14 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Элементы решения", "Элементы решения", "{754FC069-D67B-A9D7-50A1-8D1CA196D8F1}"
 	ProjectSection(SolutionItems) = preProject
 		docker-compose.yml = docker-compose.yml
+		Test.json = Test.json
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Oms", "Oms\Oms.csproj", "{3B4B886F-3D5C-4AC8-9013-3EC1E67D8D01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csproj", "{CE6F6EC7-D26D-44D4-9089-5177AD2F5485}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Messages", "Messages\Messages.csproj", "{B618A44E-697C-491B-940A-86DF672B40EF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -32,6 +39,18 @@ Global
 		{ED930A68-9ED4-4BFB-8968-F371D777A168}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ED930A68-9ED4-4BFB-8968-F371D777A168}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ED930A68-9ED4-4BFB-8968-F371D777A168}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B4B886F-3D5C-4AC8-9013-3EC1E67D8D01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B4B886F-3D5C-4AC8-9013-3EC1E67D8D01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B4B886F-3D5C-4AC8-9013-3EC1E67D8D01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B4B886F-3D5C-4AC8-9013-3EC1E67D8D01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE6F6EC7-D26D-44D4-9089-5177AD2F5485}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE6F6EC7-D26D-44D4-9089-5177AD2F5485}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE6F6EC7-D26D-44D4-9089-5177AD2F5485}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE6F6EC7-D26D-44D4-9089-5177AD2F5485}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B618A44E-697C-491B-940A-86DF672B40EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B618A44E-697C-491B-940A-86DF672B40EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B618A44E-697C-491B-940A-86DF672B40EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B618A44E-697C-491B-940A-86DF672B40EF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

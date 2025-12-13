@@ -1,4 +1,9 @@
-﻿public class OrderService(UnitOfWork unitOfWork, IOrderRepository orderRepository, IOrderItemRepository orderItemRepository)
+﻿using E_Commerce.BLL.Services;
+using Messages;
+using Microsoft.Extensions.Options;
+using static Dapper.SqlMapper;
+
+public class OrderService(UnitOfWork unitOfWork, IOrderRepository orderRepository, IOrderItemRepository orderItemRepository, RabbitMqService rabbitMqService, IOptions<RabbitMqSettings> rabbitMqSettings)
 {
     /// <summary>
     /// Метод создания заказов
@@ -66,6 +71,29 @@
                     UpdatedAt = i.UpdatedAt
                 }).ToArray()
             }).ToArray();
+
+            /// Сообщение в rabbit
+            var messages = result.Select(x => new OrderCreatedMessage
+            {
+                Id = x.Id,
+                CustomerId = x.CustomerId,
+                DeliveryAddress = x.DeliveryAddress,
+                TotalPriceCents = x.TotalPriceCents,
+                TotalPriceCurrency = x.TotalPriceCurrency,
+                CreatedAt = x.CreatedAt,
+                UpdatedAt = x.UpdatedAt,
+                OrderItems = x.OrderItems.Select(p => new OrderItemMessage
+                {
+                    Id = p.Id,
+                    OrderId = p.OrderId,
+                    ProductId = p.ProductId,
+                    Quantity = p.Quantity,
+                    PriceCents = p.PriceCents,
+                    PriceCurrency = p.PriceCurrency
+                }).ToArray()
+            });
+
+            await rabbitMqService.Publish(messages, rabbitMqSettings.Value.OrderCreatedQueue, token);
 
             return result;
         }
