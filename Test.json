@@ -1,0 +1,20 @@
+{
+  "orders": [
+    {
+      "customer_id": 123,
+      "delivery_address": "Краснодар, ул. Ставропольская 205",
+      "total_price_cents": 18000,
+      "total_price_currency": "RUB",
+      "order_items": [
+        {
+          "product_id": 4,
+          "quantity": 2,
+          "product_title": "Коврик для мышки",
+          "product_url": "https://myshop.ru/item/12332454",
+          "price_cents": 9000,
+          "price_currency": "RUB"
+        }
+      ]
+    }
+  ]
+}

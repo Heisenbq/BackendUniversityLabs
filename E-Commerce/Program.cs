@@ -2,6 +2,8 @@
 using Dapper;
 using E_Commerce.BLL.Services;
 using FluentValidation;
+using System.Text.Json;
+using WebApi.DAL.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +18,10 @@ builder.Services.Configure<RabbitMqSettings>(builder.Configuration.GetSection(na
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderItemRepository, OrderItemRepository>();
 builder.Services.AddScoped<OrderService>();
+
+builder.Services.AddScoped<IAuditLogOrderRepository, AuditLogOrderRepository>();
+builder.Services.AddScoped<AuditLogOrderService>();
+
 builder.Services.AddSingleton<RabbitMqService>();
 
 // Валидации на хуки
@@ -23,7 +29,10 @@ builder.Services.AddValidatorsFromAssemblyContaining(typeof(Program));
 builder.Services.AddScoped<ValidatorFactory>();
 
 // зависимость, которая автоматически подхватывает все контроллеры в проекте
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower;
+});
 
 // добавляем swagger
 builder.Services.AddSwaggerGen();

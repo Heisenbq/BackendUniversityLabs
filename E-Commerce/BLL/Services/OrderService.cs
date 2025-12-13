@@ -84,6 +84,8 @@ public class OrderService(UnitOfWork unitOfWork, IOrderRepository orderRepositor
                 UpdatedAt = x.UpdatedAt,
                 OrderItems = x.OrderItems.Select(p => new OrderItemMessage
                 {
+                    Id = p.Id,
+                    OrderId = p.OrderId,
                     ProductId = p.ProductId,
                     Quantity = p.Quantity,
                     PriceCents = p.PriceCents,
